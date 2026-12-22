@@ -1,0 +1,24 @@
+name: "Merge Check"
+
+# Fails while a PR into main has the "Don't Merge" label.
+# To block merging, "Block Label" must be a required status check on main
+# (Settings > Rules > Rulesets).
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  block-label:
+    name: Block Label
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for "Don't Merge" label
+        # '' is an escaped apostrophe
+        if: contains(github.event.pull_request.labels.*.name, 'Don''t Merge')
+        run: |
+          echo "::error::This PR has the Don't Merge label"
+          exit 1
