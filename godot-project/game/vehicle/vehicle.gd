@@ -91,6 +91,10 @@ func _ready() -> void:
 		push_error("No material assigned to Front Lights")
 
 func _input(event: InputEvent) -> void:
+	# ignore the van controls when the player is on foot
+	if not is_player_inside:
+		return
+	
 	if event.is_action_pressed("park"):
 		_engage_parking_break()
 	if event.is_action_pressed("speed_limiter"):
@@ -100,7 +104,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("full_beam_lights"):
 		_toggle_full_beam()
 	
-	if event.is_action_pressed("toggle_camera") and GameManager.is_in_vehicle:
+	if event.is_action_pressed("toggle_camera"):
 		if is_first_person:
 			_switch_to_third_person_camera()
 		else:
