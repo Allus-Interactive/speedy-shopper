@@ -45,10 +45,10 @@ func _pressed() -> void:
 	if GameManager.is_scanner_open:
 		for item in OrderManager.active_order.items:
 			if item.product_info.product_name == current_item_name:
-				var original_qty = item.required_quantity
 				if item.scanned_quantity == 0 and not item.is_unavailable:
 					item.is_unavailable = true
 					unavailable_label.visible = true
+					item.original_quantity = item.required_quantity
 					item.required_quantity = 0
 					render_label_display(item.required_quantity, item.scanned_quantity, item.product_info.product_price)
 					if OrderManager.is_active_order_fully_picked():
@@ -58,5 +58,7 @@ func _pressed() -> void:
 				elif item.is_unavailable:
 					item.is_unavailable = false
 					unavailable_label.visible = false
-					item.required_quantity = original_qty
+					item.required_quantity = item.original_quantity
+					# the item needs picking again, so the order is no longer complete
+					OrderManager.active_order.is_picked = false
 					render_label_display(item.required_quantity, item.scanned_quantity, item.product_info.product_price)
