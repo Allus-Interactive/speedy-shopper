@@ -20,8 +20,8 @@ func _ready() -> void:
 			player.global_rotation = GameManager.player_rotation
 	
 	# store player position
-	GameManager.player_position = self.global_position
-	GameManager.player_rotation = self.global_rotation
+	GameManager.player_position = player.global_position
+	GameManager.player_rotation = player.global_rotation
 	
 	# Use Vehicle position if not (0,0,0)
 	if GameManager.van_position != Vector3.ZERO:
