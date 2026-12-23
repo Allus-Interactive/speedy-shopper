@@ -86,27 +86,67 @@ jobs:
         run: |
           butler push ./builds/playtest ${{ vars.ITCHIO_USERNAME }}/${{ vars.ITCHIO_GAME }}:windows
 
-  discord-notification:
-    needs: [check-version, export-windows]
-    name: Discord Notification
+  build-notes:
+    needs: check-version
+    if: needs.check-version.outputs.changed == 'true'
+    name: Build Notes
     runs-on: ubuntu-22.04
+    outputs:
+      found: ${{ steps.notes.outputs.found }}
+      notes: ${{ steps.notes.outputs.notes }}
     steps:
       - name: Get Build Notes
+        id: notes
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          BUILD_NOTES=$(printf '%s\n' "$PR_BODY" | sed -n '/^## Build Notes$/,/^## /{/^## Build Notes$/d;/^## /d;p;}')
-          
+          # GitHub can store descriptions with Windows line endings, so remove the
+          # carriage returns or the heading won't match. Also drop leading blank lines.
+          BUILD_NOTES=$(printf '%s\n' "$PR_BODY" | tr -d '\r' | sed -n '/^## Build Notes$/,/^## /{/^## Build Notes$/d;/^## /d;p;}' | sed '/[^[:space:]]/,$!d')
+
+          if [ -z "$BUILD_NOTES" ]; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No build notes found in the PR description, the Discord announcement needs approval"
+          else
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
           {
-            echo 'BUILD_NOTES<<EOF'
+            echo 'notes<<EOF'
             echo "$BUILD_NOTES"
             echo 'EOF'
-          } >> "$GITHUB_ENV"
+          } >> "$GITHUB_OUTPUT"
 
           echo "Build notes:"
           echo "$BUILD_NOTES"
+
+  # Only runs when there are no build notes. Waits for a required reviewer, who is
+  # set on this environment in the repository settings (Settings > Environments).
+  approve-announcement:
+    needs: [build-notes, export-windows]
+    if: needs.build-notes.outputs.found == 'false'
+    name: Approve Announcement Without Notes
+    runs-on: ubuntu-22.04
+    environment: discord-no-build-notes
+    steps:
+      - name: Approved
+        run: echo "Announcement approved without build notes"
+
+  discord-notification:
+    needs: [check-version, export-windows, build-notes, approve-announcement]
+    # The approval job is skipped when there are build notes, which would also skip
+    # this job by default, so check each result instead
+    if: >-
+      !cancelled() &&
+      needs.export-windows.result == 'success' &&
+      needs.build-notes.result == 'success' &&
+      (needs.build-notes.outputs.found == 'true' || needs.approve-announcement.result == 'success')
+    name: Discord Notification
+    runs-on: ubuntu-22.04
+    steps:
       - name: Announce Release
         env:
+          BUILD_NOTES: ${{ needs.build-notes.outputs.notes }}
           GAME_VERSION: ${{ needs.check-version.outputs.version }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_PLAYTESTER_ROLE_ID: ${{ vars.DISCORD_PLAYTESTER_ROLE_ID }}
@@ -115,10 +155,8 @@ jobs:
         run: |
           ITCHIO_URL="https://${ITCHIO_USERNAME}.itch.io/${ITCHIO_GAME}"
 
-          # Discord rejects empty fields, so drop leading blank lines and use a fallback
-          BUILD_NOTES=$(printf '%s\n' "$BUILD_NOTES" | sed '/[^[:space:]]/,$!d')
+          # Discord rejects empty fields, so use a fallback
           if [ -z "$BUILD_NOTES" ]; then
-            echo "::warning::No '## Build Notes' found in the PR description"
             BUILD_NOTES="No build notes provided."
           fi
 
