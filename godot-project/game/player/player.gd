@@ -140,7 +140,7 @@ func handle_player_look_input(event: InputEvent) -> void:
 			
 			third_person_camera.rotate_x(-event.relative.y * 0.01)
 			# clamp rotation
-			third_person_camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-45), deg_to_rad(45))
+			third_person_camera.rotation.x = clamp(third_person_camera.rotation.x, deg_to_rad(-45), deg_to_rad(45))
 
 func handle_controller_look(delta: float) -> void:
 	var look_x := Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
