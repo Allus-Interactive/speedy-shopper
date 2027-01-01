@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var van: Vehicle = $".."
 @onready var camera_3d: Camera3D = $SubViewport/Camera3D
+@onready var static_basis: Basis = camera_3d.basis
 
 func _process(_delta: float) -> void:
 	# Set Camera position to follow van
@@ -16,7 +17,10 @@ func _process(_delta: float) -> void:
 	# Size is used on Orthogonal (2D) camera
 	camera_3d.size = GameManager.minimap_zoom_level * -1
 	
-	if not GameManager.static_minimap:
+	if GameManager.static_minimap:
+		# go back to the fixed view, in case the minimap was rotating before
+		camera_3d.basis = static_basis
+	else:
 		# Set camera rotation to rotate minimap
 		camera_3d.rotation_degrees = Vector3(
 			-90.0,

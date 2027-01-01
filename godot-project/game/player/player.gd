@@ -724,10 +724,7 @@ func enter_vehicle(v: Vehicle) -> void:
 	
 	# switch camera
 	camera.current = false
-	if GameManager.default_first_person_driving:
-		v.switch_to_first_person_camera()
-	else:
-		v.switch_to_third_person_camera()
+	v.switch_to_default_camera()
 
 func exit_vehicle(v: Vehicle) -> void:
 	GameManager.is_in_vehicle = false
