@@ -34,5 +34,13 @@ func _on_menu_button_pressed() -> void:
 	sfx_player.play_sfx(button_press_sfx)
 	await get_tree().create_timer(0.1).timeout
 	toggle_pause(GameManager.is_paused)
+	_save_town_position()
 	TutorialManager.end_tutorial()
 	get_tree().change_scene_to_file(Constants.TITLE_SCREEN)
+
+# The shop and tutorial aren't saved, as the game always loads into the town
+func _save_town_position() -> void:
+	var town := get_tree().current_scene as Town
+	if town:
+		town.player.store_position()
+		SaveLoadManager.save_game_data()
