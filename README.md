@@ -4,13 +4,13 @@ Speedy Shopper is a small 3D game where you pick and deliver customers shopping 
 
 <b>Genre:</b> Walking/Driving Simulator
 
-<b>Tech Stack:</b> Godot 4.7. Blender. Affinity Designer.
+<b>Tech Stack:</b> Godot 4.8. Blender. Affinity Designer.
 
 <b>Platform(s):</b> Windows
 
 <b>Prototype Date:</b> 3rd October 2026 at the [IAM Gaming Expo](https://www.indiegamesquad.co.uk/iam-gaming-expo/)
 
-<b>Demo Launch Date:</b> Q4 2026
+<b>Demo Launch Date:</b> Q1 2027
 
 <b>Anticipated Full Launch date:</b> Q2 2027
 
@@ -35,7 +35,7 @@ These features are a must have for the demo of the game
 These features are a nice to have for the demo. 
 If not implemented in time, these will become part of the Future Development Priorities
 
-- [ ] Custom 3d models for Town Map (Roads, Ground)
+- [x] Custom 3d models for Town Map (Roads, Ground)
 - [ ] Basic NPCs
 - [ ] Basic NPC Vehicles
 - [ ] Basic Dialogue System

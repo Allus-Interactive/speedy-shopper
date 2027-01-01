@@ -4,12 +4,12 @@
 - [x] Reduce shelf height to about 1.8 or increase player height to about 2.2
 - [x] Basic shop environment and materials/textures
 - [x] Basic Driving/Van Controller
-- [ ] Prototype map w/ Kenney assets
-- [ ] Basic delivery logic/loop
+- [x] Prototype map w/ Kenney assets
+- [x] Basic delivery logic/loop
 - [x] Scene change from shop to van and back again
 ### Future Features
 - [ ] Improve product spawns on shelves to add randomization. 'Merchandising' effect?
-- [ ] 3D models for products
+- [x] 3D models for products
 - [ ] NPCs
 	- [ ] Voice Acting?
 - [x] fully modelled 3D shop environment
