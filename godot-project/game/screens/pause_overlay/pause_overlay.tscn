@@ -11,6 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://c3vvai3xb6b5q" path="res://assets/buttons/quit/quit_pressed.png" id="7_74oun"]
 [ext_resource type="Texture2D" uid="uid://ds1vyc7cske06" path="res://assets/buttons/quit/quit_hover.png" id="8_indy0"]
 [ext_resource type="Texture2D" uid="uid://brae6g4po26i1" path="res://assets/buttons/quit/quit_focus.png" id="10_5pnhv"]
+[ext_resource type="Texture2D" uid="uid://crfc1or8g0o7b" path="res://assets/buttons/settings/settings.png" id="11_set"]
+[ext_resource type="Texture2D" uid="uid://djumdjuqwt18s" path="res://assets/buttons/settings/settings_pressed.png" id="12_set"]
+[ext_resource type="Texture2D" uid="uid://caxp7q5qi4md2" path="res://assets/buttons/settings/settings_hover.png" id="13_set"]
+[ext_resource type="Texture2D" uid="uid://kevps02vdsqn" path="res://assets/buttons/settings/settings_focus.png" id="14_set"]
 
 [node name="PauseOverlay" type="CanvasLayer" unique_id=45473407]
 script = ExtResource("1_lmqod")
@@ -34,22 +38,35 @@ vertical_alignment = 1
 
 [node name="ResumeButton" type="TextureButton" parent="." unique_id=1342882844]
 custom_minimum_size = Vector2(300, 50)
-offset_left = 315.0
+offset_left = 140.0
 offset_top = 460.0
-offset_right = 615.0
+offset_right = 440.0
 offset_bottom = 510.0
-focus_neighbor_right = NodePath("../MenuButton")
+focus_neighbor_right = NodePath("../SettingsButton")
 texture_normal = ExtResource("3_ose60")
 texture_pressed = ExtResource("4_c11nu")
 texture_hover = ExtResource("5_43uck")
 texture_focused = ExtResource("6_43uck")
 
-[node name="MenuButton" type="TextureButton" parent="." unique_id=443484111]
-offset_left = 665.0
+[node name="SettingsButton" type="TextureButton" parent="." unique_id=1204417365]
+custom_minimum_size = Vector2(300, 50)
+offset_left = 490.0
 offset_top = 460.0
-offset_right = 965.0
+offset_right = 790.0
 offset_bottom = 510.0
 focus_neighbor_left = NodePath("../ResumeButton")
+focus_neighbor_right = NodePath("../MenuButton")
+texture_normal = ExtResource("11_set")
+texture_pressed = ExtResource("12_set")
+texture_hover = ExtResource("13_set")
+texture_focused = ExtResource("14_set")
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=443484111]
+offset_left = 840.0
+offset_top = 460.0
+offset_right = 1140.0
+offset_bottom = 510.0
+focus_neighbor_left = NodePath("../SettingsButton")
 texture_normal = ExtResource("6_5pnhv")
 texture_pressed = ExtResource("7_74oun")
 texture_hover = ExtResource("8_indy0")
@@ -58,4 +75,5 @@ texture_focused = ExtResource("10_5pnhv")
 [node name="SFXPlayer" parent="." unique_id=1842495908 instance=ExtResource("2_07km2")]
 
 [connection signal="pressed" from="ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

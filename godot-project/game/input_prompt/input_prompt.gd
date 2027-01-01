@@ -6,18 +6,19 @@ class_name InputPrompt
 @onready var label: Label = $TooltipPanel/HBoxContainer/Label
 
 var action: String = ""
+# true while there is a prompt to show, even if prompts are disabled
+var has_prompt: bool = false
 
 func _ready() -> void:
 	hide_prompt()
 	InputManager.input_type_changed.connect(_on_input_type_changed)
+	SignalManager.input_prompts_setting_changed.connect(_update_visibility)
 
 func hide_prompt() -> void:
-	self.visible = false
+	has_prompt = false
+	_update_visibility()
 
 func display_prompt(input_action: String, text: String) -> void:
-	if GameManager.disable_prompts:
-		return
-	
 	action = input_action
 	label.text = text
 	
@@ -27,7 +28,11 @@ func display_prompt(input_action: String, text: String) -> void:
 		icon.visible = true
 		_update_icon()
 	
-	self.visible = true
+	has_prompt = true
+	_update_visibility()
+
+func _update_visibility() -> void:
+	self.visible = has_prompt and not GameManager.disable_prompts
 
 func _update_icon() -> void:
 	icon.texture = InputManager.get_icon(action)

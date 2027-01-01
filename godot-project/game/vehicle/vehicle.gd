@@ -71,6 +71,8 @@ func _ready() -> void:
 	speed_label.text = "0"
 	driving_ui.visible = false
 	SignalManager.new_delivery_accepted.connect(_show_directional_arrow)
+	SignalManager.arrow_navigation_setting_changed.connect(_on_arrow_navigation_setting_changed)
+	SignalManager.driving_camera_setting_changed.connect(_on_driving_camera_setting_changed)
 	
 	if GameManager.handbrake_engaged:
 		handbrake.texture = handbrake_on
@@ -106,9 +108,9 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("toggle_camera"):
 		if is_first_person:
-			_switch_to_third_person_camera()
+			switch_to_third_person_camera()
 		else:
-			_switch_to_first_person_camera()
+			switch_to_first_person_camera()
 
 func _physics_process(delta):
 	if not is_player_inside:
@@ -236,6 +238,16 @@ func _show_directional_arrow() -> void:
 	if GameManager.use_directional_arrow and OrderManager.active_delivery != null and GameManager.is_in_vehicle:
 		directional_arrow.initialize_arrow()
 
+func _on_arrow_navigation_setting_changed() -> void:
+	if GameManager.use_directional_arrow:
+		_show_directional_arrow()
+	else:
+		directional_arrow.disable()
+
+func _on_driving_camera_setting_changed() -> void:
+	if is_player_inside:
+		switch_to_default_camera()
+
 func _engage_parking_break() -> void:
 	GameManager.handbrake_engaged = !GameManager.handbrake_engaged
 	
@@ -319,12 +331,18 @@ func _brake_lights_on() -> void:
 	rear_light_material.emission_enabled = true
 	rear_light_material.emission_energy_multiplier = 3.0
 
-func _switch_to_first_person_camera() -> void:
+func switch_to_default_camera() -> void:
+	if GameManager.default_first_person_driving:
+		switch_to_first_person_camera()
+	else:
+		switch_to_third_person_camera()
+
+func switch_to_first_person_camera() -> void:
 	third_person_cam.current = false
 	first_person_cam.current = true
 	is_first_person = true
 
-func _switch_to_third_person_camera() -> void:
+func switch_to_third_person_camera() -> void:
 	first_person_cam.current = false
 	third_person_cam.current = true
 	is_first_person = false

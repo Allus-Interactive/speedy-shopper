@@ -9,7 +9,7 @@ on:
       - main
 
 env:
-  GODOT_VERSION: 4.7.1
+  GODOT_IMAGE: barichello/godot-ci
   EXPORT_NAME: automation
   PROJECT_PATH: godot-project
 
@@ -21,6 +21,7 @@ jobs:
     outputs:
       changed: ${{ steps.version.outputs.changed }}
       version: ${{ steps.version.outputs.version }}
+      godot_version: ${{ steps.godot.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,6 +53,36 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "::notice::Version changed from $OLD_VERSION to $NEW_VERSION, deploying"
           fi
+      # project.godot only stores major.minor (e.g. 4.8), so use the newest patch
+      # that has a godot-ci image (e.g. 4.8.1)
+      - name: Find Godot Version
+        id: godot
+        if: steps.version.outputs.changed == 'true'
+        run: |
+          PROJECT_VERSION=$(git show "HEAD:$PROJECT_PATH/project.godot" | grep '^config/features=' | grep -oE '"[0-9]+\.[0-9]+"' | head -n 1 | tr -d '"')
+
+          if [ -z "$PROJECT_VERSION" ]; then
+            echo "::error::Could not read the Godot version from config/features in project.godot"
+            exit 1
+          fi
+
+          TOKEN=$(curl --fail --silent --show-error --retry 3 "https://auth.docker.io/token?service=registry.docker.io&scope=repository:$GODOT_IMAGE:pull" | jq -r '.token')
+          TAGS=$(curl --fail --silent --show-error --retry 3 -H "Authorization: Bearer $TOKEN" "https://registry-1.docker.io/v2/$GODOT_IMAGE/tags/list" | jq -r '.tags[]')
+
+          if [ -z "$TAGS" ]; then
+            echo "::error::Could not get the list of $GODOT_IMAGE images from Docker Hub"
+            exit 1
+          fi
+
+          GODOT_VERSION=$(echo "$TAGS" | grep -E "^${PROJECT_VERSION//./\\.}(\.[0-9]+)?$" | sort -V | tail -n 1)
+
+          if [ -z "$GODOT_VERSION" ]; then
+            echo "::error::No $GODOT_IMAGE image found for Godot $PROJECT_VERSION, it may not be published yet"
+            exit 1
+          fi
+
+          echo "version=$GODOT_VERSION" >> "$GITHUB_OUTPUT"
+          echo "::notice::Project uses Godot $PROJECT_VERSION, exporting with $GODOT_VERSION"
 
   export-windows:
     needs: check-version
@@ -59,7 +90,9 @@ jobs:
     name: Windows Export
     runs-on: ubuntu-22.04
     container:
-      image: barichello/godot-ci:4.7.1
+      image: barichello/godot-ci:${{ needs.check-version.outputs.godot_version }}
+    env:
+      GODOT_VERSION: ${{ needs.check-version.outputs.godot_version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4

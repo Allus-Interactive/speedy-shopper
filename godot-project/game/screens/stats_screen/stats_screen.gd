@@ -10,7 +10,8 @@ extends Control
 func _ready() -> void:
 	days_worked_stat.text = str(GameManager.days_worked) + " Days"
 	orders_delivered_stat.text = str(GameManager.orders_delivered) + " Orders"
-	total_earnings_stat.text = "£" + "%0.2f" % GameManager.daily_earnings
+	# total_earnings is only updated when the day ends, so add today's earnings
+	total_earnings_stat.text = "£" + "%0.2f" % (GameManager.total_earnings + GameManager.daily_earnings)
 	back_button.grab_focus()
 
 func _on_back_button_pressed() -> void:

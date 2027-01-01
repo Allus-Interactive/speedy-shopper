@@ -15,13 +15,10 @@ func _ready() -> void:
 	# Use Player position if not (0,0,0) and loading from title screen
 	if GameManager.previous_scene == "Title":
 		if GameManager.player_position != Vector3.ZERO:
-			player.global_position = GameManager.player_position
-		if GameManager.player_rotation != Vector3.ZERO:
-			player.global_rotation = GameManager.player_rotation
+			player.restore_position()
 	
 	# store player position
-	GameManager.player_position = player.global_position
-	GameManager.player_rotation = player.global_rotation
+	player.store_position()
 	
 	# Use Vehicle position if not (0,0,0)
 	if GameManager.van_position != Vector3.ZERO:

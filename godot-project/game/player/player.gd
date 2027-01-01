@@ -14,6 +14,8 @@ var crouching_neck_height: float = 1.0
 var crouch_lerp_speed: float = 10.0
 
 # Vehicle variables
+# where the player stands after getting out of the van
+const VEHICLE_EXIT_OFFSET: Vector3 = Vector3(3, 0, 3)
 var vehicle: Vehicle = null
 
 var is_carrying_crate: bool = false
@@ -500,8 +502,7 @@ func complete_delivery() -> void:
 	# TODO: Animate delivery
 	
 	# store player position
-	GameManager.player_position = self.global_position
-	GameManager.player_rotation = self.global_rotation
+	store_position()
 	
 	# Pay the player
 	GameManager.daily_earnings += calculate_player_tip()
@@ -682,6 +683,28 @@ func update_crouch(delta: float) -> void:
 	var target_neck_y = crouching_neck_height if is_crouching else standing_neck_height
 	neck.position.y = lerp(neck.position.y, target_neck_y, crouch_lerp_speed * delta)
 
+# Record where the player is in the town, ready to be saved
+# Don't call this in the shop, as the game always loads into the town
+func store_position() -> void:
+	if GameManager.is_in_vehicle:
+		# the player node doesn't move with the van, so use the space beside it
+		GameManager.van_position = vehicle.global_position
+		GameManager.van_rotation = vehicle.global_rotation
+		GameManager.player_position = vehicle.global_position + VEHICLE_EXIT_OFFSET
+	else:
+		GameManager.player_position = global_position
+	
+	# looking around turns the neck, not the player
+	GameManager.player_rotation = Vector3(0, neck.rotation.y, 0)
+
+func restore_position() -> void:
+	global_position = GameManager.player_position
+	
+	# turn the neck and model together, the same as looking around
+	var turn_amount: float = GameManager.player_rotation.y - neck.rotation.y
+	neck.rotate_y(turn_amount)
+	model.rotate_y(turn_amount)
+
 func enter_vehicle(v: Vehicle) -> void:
 	GameManager.is_in_vehicle = true
 	
@@ -700,24 +723,8 @@ func enter_vehicle(v: Vehicle) -> void:
 		global_position = v.global_position
 	
 	# switch camera
-	var look = v.get_node("look")
-	
-	if GameManager.default_first_person_driving:
-		var van_camera = look.get_node("FirstPersonCam")
-		if look.get_node("FirstPersonCam"):
-			camera.current = false
-			van_camera.current = true
-		else:
-			push_error("No Van Camera found")
-	else:
-		var van_camera = look.get_node("ThirdPersonCam")
-		if look.get_node("ThirdPersonCam"):
-			camera.current = false
-			van_camera.current = true
-		else:
-			push_error("No Van Camera found")
-	
-	
+	camera.current = false
+	v.switch_to_default_camera()
 
 func exit_vehicle(v: Vehicle) -> void:
 	GameManager.is_in_vehicle = false
@@ -726,7 +733,7 @@ func exit_vehicle(v: Vehicle) -> void:
 	collision_shape_3d.disabled = false
 	
 	# move player beside veihcle
-	global_position = v.global_position + Vector3(3, 0, 3)
+	global_position = v.global_position + VEHICLE_EXIT_OFFSET
 	
 	# store vehicle location
 	GameManager.van_position = v.global_position

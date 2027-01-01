@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bvnccs7ugunpy"]
 
-[ext_resource type="Script" uid="uid://b7x1bfmqhwrtr" path="res://game/screens/settings_screen/settings_screen.gd" id="1_ary71"]
+[ext_resource type="Script" uid="uid://b7x1bfmqhwrtr" path="res://game/screens/settings_overlay/settings_overlay.gd" id="1_ary71"]
 [ext_resource type="PackedScene" uid="uid://bf4tucw5wl0wb" path="res://game/sfx_player/sfx_player.tscn" id="2_4ph8p"]
 [ext_resource type="Texture2D" uid="uid://bd47gx27yglwh" path="res://assets/backgrounds/title_screen_logoless.png" id="2_fc052"]
 [ext_resource type="Theme" uid="uid://b1kte54hw4ql0" path="res://assets/themes/game_ui.tres" id="2_gc4gq"]
@@ -21,23 +21,26 @@
 [ext_resource type="Texture2D" uid="uid://b5b2qkid3vugv" path="res://assets/buttons/no/no_hover.png" id="16_u2akl"]
 [ext_resource type="Texture2D" uid="uid://dgxf84t5tg5lm" path="res://assets/buttons/no/no_focus.png" id="18_8eb85"]
 
-[node name="SettingsScreen" type="Control" unique_id=585573657]
+[node name="SettingsOverlay" type="CanvasLayer" unique_id=585573658]
+layer = 10
+script = ExtResource("1_ary71")
+
+[node name="SettingsScreen" type="Control" parent="." unique_id=585573657]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ary71")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1285739726]
+[node name="TextureRect" type="TextureRect" parent="SettingsScreen" unique_id=1285739726]
 custom_minimum_size = Vector2(1280, 720)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_fc052")
 
-[node name="Label" type="Label" parent="." unique_id=999125562]
+[node name="Label" type="Label" parent="SettingsScreen" unique_id=999125562]
 custom_minimum_size = Vector2(1280, 200)
 layout_mode = 0
 offset_right = 1280.0
@@ -48,7 +51,7 @@ text = "SETTINGS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MusicLabel" type="Label" parent="." unique_id=848461063]
+[node name="MusicLabel" type="Label" parent="SettingsScreen" unique_id=848461063]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -61,7 +64,7 @@ theme_override_font_sizes/font_size = 16
 text = "MUSIC"
 vertical_alignment = 1
 
-[node name="MusicSlider" type="HSlider" parent="." unique_id=1449885949]
+[node name="MusicSlider" type="HSlider" parent="SettingsScreen" unique_id=1449885949]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -73,7 +76,7 @@ min_value = -40.0
 max_value = 0.0
 step = 0.1
 
-[node name="SfxLabel" type="Label" parent="." unique_id=2050105589]
+[node name="SfxLabel" type="Label" parent="SettingsScreen" unique_id=2050105589]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -86,7 +89,7 @@ theme_override_font_sizes/font_size = 16
 text = "SFX"
 vertical_alignment = 1
 
-[node name="SfxSlider" type="HSlider" parent="." unique_id=354494592]
+[node name="SfxSlider" type="HSlider" parent="SettingsScreen" unique_id=354494592]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -98,7 +101,7 @@ min_value = -40.0
 max_value = 0.0
 step = 0.1
 
-[node name="24HourLabel" type="Label" parent="." unique_id=1250745208]
+[node name="24HourLabel" type="Label" parent="SettingsScreen" unique_id=1250745208]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -111,7 +114,7 @@ theme_override_font_sizes/font_size = 16
 text = "24 Hour Clock"
 vertical_alignment = 1
 
-[node name="TimeCheckButton" type="CheckButton" parent="." unique_id=1730348406]
+[node name="TimeCheckButton" type="CheckButton" parent="SettingsScreen" unique_id=1730348406]
 layout_mode = 0
 offset_left = 544.0
 offset_top = 290.0
@@ -120,7 +123,7 @@ offset_bottom = 306.0
 scale = Vector2(2, 2)
 theme = ExtResource("2_gc4gq")
 
-[node name="ArrowNavigationLabel" type="Label" parent="." unique_id=1770563042]
+[node name="ArrowNavigationLabel" type="Label" parent="SettingsScreen" unique_id=1770563042]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -134,7 +137,7 @@ text = "Show Arrow Navigation
 "
 vertical_alignment = 1
 
-[node name="ArrowNavigationButton" type="CheckButton" parent="." unique_id=86736144]
+[node name="ArrowNavigationButton" type="CheckButton" parent="SettingsScreen" unique_id=86736144]
 layout_mode = 0
 offset_left = 544.0
 offset_top = 325.0
@@ -143,7 +146,7 @@ offset_bottom = 341.0
 scale = Vector2(2, 2)
 theme = ExtResource("2_gc4gq")
 
-[node name="DisablePromptsLabel" type="Label" parent="." unique_id=997800267]
+[node name="DisablePromptsLabel" type="Label" parent="SettingsScreen" unique_id=997800267]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -157,7 +160,7 @@ text = "Disable Input Prompts
 "
 vertical_alignment = 1
 
-[node name="DisablePromptsButton" type="CheckButton" parent="." unique_id=1571379]
+[node name="DisablePromptsButton" type="CheckButton" parent="SettingsScreen" unique_id=1571379]
 layout_mode = 0
 offset_left = 544.0
 offset_top = 360.0
@@ -166,7 +169,7 @@ offset_bottom = 376.0
 scale = Vector2(2, 2)
 theme = ExtResource("2_gc4gq")
 
-[node name="VehicleCameraLabel" type="Label" parent="." unique_id=53447256]
+[node name="VehicleCameraLabel" type="Label" parent="SettingsScreen" unique_id=53447256]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -179,7 +182,7 @@ theme_override_font_sizes/font_size = 16
 text = "1st Person Driving"
 vertical_alignment = 1
 
-[node name="VehicleCameraButton" type="CheckButton" parent="." unique_id=2121665732]
+[node name="VehicleCameraButton" type="CheckButton" parent="SettingsScreen" unique_id=2121665732]
 layout_mode = 0
 offset_left = 544.0
 offset_top = 395.0
@@ -188,7 +191,7 @@ offset_bottom = 411.0
 scale = Vector2(2, 2)
 theme = ExtResource("2_gc4gq")
 
-[node name="StaticMinimapLabel" type="Label" parent="." unique_id=193884130]
+[node name="StaticMinimapLabel" type="Label" parent="SettingsScreen" unique_id=193884130]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -201,7 +204,7 @@ theme_override_font_sizes/font_size = 16
 text = "Static Minimap"
 vertical_alignment = 1
 
-[node name="StaticMinimapButton" type="CheckButton" parent="." unique_id=684802653]
+[node name="StaticMinimapButton" type="CheckButton" parent="SettingsScreen" unique_id=684802653]
 layout_mode = 0
 offset_left = 544.0
 offset_top = 431.0
@@ -210,7 +213,7 @@ offset_bottom = 447.0
 scale = Vector2(2, 2)
 theme = ExtResource("2_gc4gq")
 
-[node name="MinimapZoomLabel" type="Label" parent="." unique_id=156250489]
+[node name="MinimapZoomLabel" type="Label" parent="SettingsScreen" unique_id=156250489]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -223,7 +226,7 @@ theme_override_font_sizes/font_size = 16
 text = "Minimap Zoom Level"
 vertical_alignment = 1
 
-[node name="MinimapZoomSlider" type="HSlider" parent="." unique_id=1426738853]
+[node name="MinimapZoomSlider" type="HSlider" parent="SettingsScreen" unique_id=1426738853]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -236,7 +239,7 @@ max_value = -20.0
 step = 0.1
 value = -50.0
 
-[node name="DeleteLabel" type="Label" parent="." unique_id=678791393]
+[node name="DeleteLabel" type="Label" parent="SettingsScreen" unique_id=678791393]
 custom_minimum_size = Vector2(640, 32)
 layout_mode = 0
 offset_left = 320.0
@@ -249,7 +252,7 @@ theme_override_font_sizes/font_size = 16
 text = "Clear Saved Data"
 vertical_alignment = 1
 
-[node name="DeleteDataButton" type="TextureButton" parent="." unique_id=1506868671]
+[node name="DeleteDataButton" type="TextureButton" parent="SettingsScreen" unique_id=1506868671]
 custom_minimum_size = Vector2(200, 33.35)
 layout_mode = 0
 offset_left = 549.0
@@ -263,7 +266,7 @@ texture_focused = ExtResource("7_a1wwx")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="DeleteConfirmLabel" type="Label" parent="." unique_id=1594323248]
+[node name="DeleteConfirmLabel" type="Label" parent="SettingsScreen" unique_id=1594323248]
 custom_minimum_size = Vector2(180, 32)
 layout_mode = 0
 offset_left = 560.0
@@ -276,7 +279,7 @@ theme_override_font_sizes/font_size = 16
 text = "Save Data Deleted"
 vertical_alignment = 1
 
-[node name="BackButton" type="TextureButton" parent="." unique_id=1941135018]
+[node name="BackButton" type="TextureButton" parent="SettingsScreen" unique_id=1941135018]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 0
 offset_left = 490.0
@@ -288,9 +291,9 @@ texture_pressed = ExtResource("5_kthwt")
 texture_hover = ExtResource("6_3s7ga")
 texture_focused = ExtResource("10_8eb85")
 
-[node name="SFXPlayer" parent="." unique_id=1842495908 instance=ExtResource("2_4ph8p")]
+[node name="SFXPlayer" parent="SettingsScreen" unique_id=1842495908 instance=ExtResource("2_4ph8p")]
 
-[node name="ConfirmationPopupOverlay" type="ColorRect" parent="." unique_id=462943236]
+[node name="ConfirmationPopupOverlay" type="ColorRect" parent="SettingsScreen" unique_id=462943236]
 visible = false
 custom_minimum_size = Vector2(1280, 720)
 layout_mode = 0
@@ -298,7 +301,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 color = Color(0, 0, 0, 0.49803922)
 
-[node name="ConfirmationPopup" type="ColorRect" parent="ConfirmationPopupOverlay" unique_id=349156120]
+[node name="ConfirmationPopup" type="ColorRect" parent="SettingsScreen/ConfirmationPopupOverlay" unique_id=349156120]
 custom_minimum_size = Vector2(430, 240)
 layout_mode = 0
 offset_left = 425.0
@@ -307,7 +310,7 @@ offset_right = 855.0
 offset_bottom = 480.0
 color = Color(0.9882353, 0.95686275, 0.89411765, 1)
 
-[node name="PopupTitle" type="Label" parent="ConfirmationPopupOverlay/ConfirmationPopup" unique_id=1183968245]
+[node name="PopupTitle" type="Label" parent="SettingsScreen/ConfirmationPopupOverlay/ConfirmationPopup" unique_id=1183968245]
 custom_minimum_size = Vector2(430, 50)
 layout_mode = 0
 offset_right = 430.0
@@ -318,7 +321,7 @@ text = "ARE YOU SURE?"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PopupText" type="Label" parent="ConfirmationPopupOverlay/ConfirmationPopup" unique_id=353389773]
+[node name="PopupText" type="Label" parent="SettingsScreen/ConfirmationPopupOverlay/ConfirmationPopup" unique_id=353389773]
 custom_minimum_size = Vector2(430, 100)
 layout_mode = 0
 offset_top = 50.0
@@ -331,7 +334,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="ConfirmButton" type="TextureButton" parent="ConfirmationPopupOverlay/ConfirmationPopup" unique_id=709352100]
+[node name="ConfirmButton" type="TextureButton" parent="SettingsScreen/ConfirmationPopupOverlay/ConfirmationPopup" unique_id=709352100]
 custom_minimum_size = Vector2(200, 33.35)
 layout_mode = 0
 offset_left = 10.0
@@ -351,7 +354,7 @@ texture_focused = ExtResource("14_5o7uj")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="CancelButton" type="TextureButton" parent="ConfirmationPopupOverlay/ConfirmationPopup" unique_id=435768200]
+[node name="CancelButton" type="TextureButton" parent="SettingsScreen/ConfirmationPopupOverlay/ConfirmationPopup" unique_id=435768200]
 custom_minimum_size = Vector2(200, 33.35)
 layout_mode = 0
 offset_left = 220.0
@@ -371,15 +374,15 @@ texture_focused = ExtResource("18_8eb85")
 ignore_texture_size = true
 stretch_mode = 4
 
-[connection signal="value_changed" from="MusicSlider" to="." method="_on_music_slider_value_changed"]
-[connection signal="value_changed" from="SfxSlider" to="." method="_on_sfx_slider_value_changed"]
-[connection signal="toggled" from="TimeCheckButton" to="." method="_on_time_check_button_toggled"]
-[connection signal="toggled" from="ArrowNavigationButton" to="." method="_on_arrow_navigation_button_toggled"]
-[connection signal="toggled" from="DisablePromptsButton" to="." method="_on_disable_prompts_button_toggled"]
-[connection signal="toggled" from="VehicleCameraButton" to="." method="_on_vehicle_camera_button_toggled"]
-[connection signal="toggled" from="StaticMinimapButton" to="." method="_on_static_minimap_button_toggled"]
-[connection signal="value_changed" from="MinimapZoomSlider" to="." method="_on_minimap_zoom_slider_value_changed"]
-[connection signal="pressed" from="DeleteDataButton" to="." method="_on_delete_data_button_pressed"]
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="ConfirmationPopupOverlay/ConfirmationPopup/ConfirmButton" to="." method="_on_confirm_button_pressed"]
-[connection signal="pressed" from="ConfirmationPopupOverlay/ConfirmationPopup/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="value_changed" from="SettingsScreen/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="SettingsScreen/SfxSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="toggled" from="SettingsScreen/TimeCheckButton" to="." method="_on_time_check_button_toggled"]
+[connection signal="toggled" from="SettingsScreen/ArrowNavigationButton" to="." method="_on_arrow_navigation_button_toggled"]
+[connection signal="toggled" from="SettingsScreen/DisablePromptsButton" to="." method="_on_disable_prompts_button_toggled"]
+[connection signal="toggled" from="SettingsScreen/VehicleCameraButton" to="." method="_on_vehicle_camera_button_toggled"]
+[connection signal="toggled" from="SettingsScreen/StaticMinimapButton" to="." method="_on_static_minimap_button_toggled"]
+[connection signal="value_changed" from="SettingsScreen/MinimapZoomSlider" to="." method="_on_minimap_zoom_slider_value_changed"]
+[connection signal="pressed" from="SettingsScreen/DeleteDataButton" to="." method="_on_delete_data_button_pressed"]
+[connection signal="pressed" from="SettingsScreen/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="SettingsScreen/ConfirmationPopupOverlay/ConfirmationPopup/ConfirmButton" to="." method="_on_confirm_button_pressed"]
+[connection signal="pressed" from="SettingsScreen/ConfirmationPopupOverlay/ConfirmationPopup/CancelButton" to="." method="_on_cancel_button_pressed"]
