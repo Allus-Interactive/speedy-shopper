@@ -17,7 +17,7 @@ func show_input_prompt(prompt: InputPrompt) -> void:
 		else:
 			prompt.display_prompt("interact", "Enter")
 
-func interact(_p: Player) -> void:
+func interact(p: Player) -> void:
 	if TutorialManager.tutorial_enabled:
 		if TutorialManager.current_step == TutorialManager.Step.COMPLETE:
 			TutorialManager.end_tutorial()
@@ -32,6 +32,7 @@ func interact(_p: Player) -> void:
 		else:
 			# Remove time constraints on shop entry, reintroduce with day/night cycle
 			#if GameTimeManager.hour >= 10 and GameTimeManager.hour <= 22:
+			p.store_position()
 			sfx_player.play_sfx(shop_door)
 			await get_tree().create_timer(0.25).timeout
 			GameManager.thread_load_scene(Constants.SHOP_SCENE)
