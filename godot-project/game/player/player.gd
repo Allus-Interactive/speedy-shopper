@@ -723,24 +723,11 @@ func enter_vehicle(v: Vehicle) -> void:
 		global_position = v.global_position
 	
 	# switch camera
-	var look = v.get_node("look")
-	
+	camera.current = false
 	if GameManager.default_first_person_driving:
-		var van_camera = look.get_node("FirstPersonCam")
-		if look.get_node("FirstPersonCam"):
-			camera.current = false
-			van_camera.current = true
-		else:
-			push_error("No Van Camera found")
+		v.switch_to_first_person_camera()
 	else:
-		var van_camera = look.get_node("ThirdPersonCam")
-		if look.get_node("ThirdPersonCam"):
-			camera.current = false
-			van_camera.current = true
-		else:
-			push_error("No Van Camera found")
-	
-	
+		v.switch_to_third_person_camera()
 
 func exit_vehicle(v: Vehicle) -> void:
 	GameManager.is_in_vehicle = false
